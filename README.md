@@ -11,22 +11,32 @@
 
 </div>
 
-With a few models installed, the **VAE / Text Encoder** dropdown turns into one long list: VAEs and text encoders mixed together, sorted by filename, so the files of one folder end up far apart. Module Folders **groups the list**: VAEs first, then text encoders, each **ordered by folder** and then by filename, with the group in front of every name.
+With a few models installed, the **VAE / Text Encoder** dropdown turns into one long list, and the same folder names (`flux/`, `h3/`, `qwen/`) show up for both kinds, so a VAE and a text encoder are hard to tell apart at a glance. Module Folders **puts the group in front of every name** (`VAE ·` / `TE ·`) and lists VAEs first, then text encoders, each **ordered by folder** and then by filename.
 
 | Forge Neo | With Module Folders |
 | :--- | :--- |
-| `flux/ae.safetensors` | `VAE · Loose_vae.safetensors` |
-| `flux/clip_l.safetensors` | `VAE · flux/ae.safetensors` |
-| `h3/minimax_h3_audio_vae_fp32.safetensors` | `VAE · h3/minimax_h3_audio_vae_fp32.safetensors` |
-| `h3/minimax_h3_video_vae_fp16.safetensors` | `VAE · h3/minimax_h3_video_vae_fp16.safetensors` |
-| `h3/qwen3vl_32b_minimax_h3_int4_convrot.safetensors` | `VAE · qwen/qwen_image_vae.safetensors` |
-| `krea/qwen_3_4b.safetensors` | `VAE · sdxl/sdxl_vae.safetensors` |
-| `Loose_vae.safetensors` | `TE · flux/clip_l.safetensors` |
-| `qwen/qwen_image_vae.safetensors` | `TE · flux/t5xxl_fp8_e4m3fn.safetensors` |
-| `sdxl/sdxl_vae.safetensors` | `TE · h3/qwen3vl_32b_minimax_h3_int4_convrot.safetensors` |
-| `flux/t5xxl_fp8_e4m3fn.safetensors` | `TE · krea/qwen_3_4b.safetensors` |
+| `flux/clip_l.safetensors` | `VAE · Loose_vae.safetensors` |
+| `flux/t5xxl_fp8_e4m3fn.safetensors` | `VAE · flux/ae.safetensors` |
+| `h3/qwen3vl_32b_minimax_h3_int4_convrot.safetensors` | `VAE · h3/minimax_h3_audio_vae_fp32.safetensors` |
+| `krea/qwen_3_4b.safetensors` | `VAE · h3/minimax_h3_video_vae_fp16.safetensors` |
+| `Loose_vae.safetensors` | `VAE · qwen/qwen_image_vae.safetensors` |
+| `flux/ae.safetensors` | `VAE · sdxl/sdxl_vae.safetensors` |
+| `h3/minimax_h3_audio_vae_fp32.safetensors` | `TE · flux/clip_l.safetensors` |
+| `h3/minimax_h3_video_vae_fp16.safetensors` | `TE · flux/t5xxl_fp8_e4m3fn.safetensors` |
+| `qwen/qwen_image_vae.safetensors` | `TE · h3/qwen3vl_32b_minimax_h3_int4_convrot.safetensors` |
+| `sdxl/sdxl_vae.safetensors` | `TE · krea/qwen_3_4b.safetensors` |
 
 Asked for in [Haoming02/sd-webui-forge-classic#1664](https://github.com/Haoming02/sd-webui-forge-classic/issues/1664).
+
+> [!Note]
+> **Forge Neo now orders this list by folder on its own.** Since [`4c37332`](https://github.com/Haoming02/sd-webui-forge-classic/commit/4c37332) (30 Nov 2026), which closed #1664, it sorts by folder (text encoders, then VAEs), then subfolder, then filename, as in the left column above. Before that, it sorted by filename alone, with both kinds mixed. What Module Folders still adds:
+>
+> | | Forge Neo | Module Folders |
+> | :--- | :--- | :--- |
+> | **Group in front of each name** | no | `VAE ·` / `TE ·` |
+> | **Group order** | text encoders, then VAEs | VAEs, then text encoders |
+> | **Folders from `--vae-dirs` / `--text-encoder-dirs` outside `models/`** | placed by their full path, so they can land away from their group | listed with their group |
+> | **Forge Neo builds before 30 Nov 2026** | by filename, kinds mixed | grouped and by folder |
 
 > [!Important]
 > Only the **text and order** of the dropdown change. The value behind each choice is still the one Forge Neo uses, so your saved presets, the API, infotext and model loading work exactly as before. Turn the extension off and the list is Forge's own again.
@@ -63,6 +73,7 @@ Forge's own **Settings** → **UI Alternatives** → **Show filenames without fo
 - A file is a **VAE** or a **text encoder** by the folder it was found in: `models/VAE` and `--vae-dirs`, or `models/text_encoder` and `--text-encoder-dirs`. A text encoder folder kept inside the VAE folder still counts as text encoders.
 - Inside each group, files at the top of the folder come first, then each subfolder in alphabetical order (case-insensitive), then the files inside it.
 - The **Hires VAE / Text Encoder** dropdown follows the same order, without the group labels.
+- On a current Forge Neo, each group follows the same folder-then-filename rule as Forge's own list. The differences are the labels, VAEs coming first, where folders from outside `models/` go (see the table above), and numbers: Forge compares them by value (`v2` before `v10`), the extension letter by letter.
 
 **Not covered:** two files with the same name in different folders. Forge Neo lists modules by filename, so only one of them shows up, with or without this extension.
 

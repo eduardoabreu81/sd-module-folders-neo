@@ -1,8 +1,9 @@
 """Grouping and ordering of Forge Neo's VAE / Text Encoder list. Pure functions: no Forge import.
 
-Forge lists every file under its VAE and text encoder folders in one list, keyed by filename and sorted by filename,
-so the two kinds alternate and the files of one subfolder end up apart. Here each file is told apart by the folder it
-came from, and the list is ordered VAE first, then text encoders, each by subfolder and then by filename.
+Forge lists every file under its VAE and text encoder folders in one list, keyed by filename. Builds before 30 Nov 2026
+sort it by filename, so the two kinds alternate; later ones sort it by full path (text encoders, then VAEs, by folder),
+with no sign of which kind a file is. Here each file is told apart by the folder it came from, and the list is ordered
+VAE first, then text encoders, each by subfolder and then by filename.
 """
 
 import os
