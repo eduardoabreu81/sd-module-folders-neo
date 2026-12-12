@@ -51,6 +51,8 @@ Asked for in [Haoming02/sd-webui-forge-classic#1664](https://github.com/Haoming0
 - **VAEs first, then text encoders**, each ordered by folder and then by filename, also for folders added with `--vae-dirs` / `--text-encoder-dirs` outside `models/`
 - **Only the text and order change** - the value behind each choice is still Forge Neo's own, so presets, the API, infotext and model loading work as before
 
+Full version history: [Changelog](https://github.com/eduardoabreu81/sd-module-folders-neo/wiki/Changelog) on the wiki.
+
 ---
 
 ## 📦 Installation
