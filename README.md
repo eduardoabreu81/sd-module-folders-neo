@@ -3,11 +3,12 @@
 <div align="center">
 
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
-[![Gradio](https://img.shields.io/badge/Gradio-4.40.0-orange)](https://gradio.app/)
+[![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
+[![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
 [![Version](https://img.shields.io/badge/Version-0.2.0-brightgreen)](https://github.com/eduardoabreu81/sd-module-folders-neo)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 
-> **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)**
+> **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) and [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)**
 
 </div>
 
@@ -66,14 +67,14 @@ The extension also runs on **[reForge](https://github.com/Panchovix/stable-diffu
 
 ## 📦 Installation
 
-1. Open Forge Neo and go to **Extensions** → **Install from URL**
+1. Open Forge Neo or reForge and go to **Extensions** → **Install from URL**
 2. Paste:
 
 ```text
 https://github.com/eduardoabreu81/sd-module-folders-neo
 ```
 
-3. Click **Install** and restart Forge Neo
+3. Click **Install** and restart the WebUI
 
 ---
 
