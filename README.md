@@ -55,6 +55,15 @@ Full version history: [Changelog](https://github.com/eduardoabreu81/sd-module-fo
 
 ---
 
+## 🔁 reForge
+
+The extension also runs on **[reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)** (Panchovix, Gradio 6), which loads its models itself on ComfyUI's code. There the extension adds only what reForge lacks, without changing any reForge file:
+
+- reForge has two dropdowns, **SD VAE** and **Text Encoder**: each is ordered by folder, and a VAE in a subfolder shows its folder in front of its name (reForge's text encoder names already show theirs)
+- The setting is in the same place, with a label that says what it does there
+
+---
+
 ## 📦 Installation
 
 1. Open Forge Neo and go to **Extensions** → **Install from URL**

@@ -22,13 +22,18 @@ def _enabled():
     return shared.opts.data.get(KEY_ENABLED, True)
 
 
+HOST = None  # "Forge Neo" or "reForge" once the patch is in; None leaves the WebUI as it is and shows no setting
+
+
 def on_ui_settings():
     from modules.options import OptionInfo, options_section
 
+    if HOST == "reForge":
+        label = "Order the SD VAE and Text Encoder dropdowns by folder, with the folder in front of each name"
+    else:
+        label = "Group the VAE / Text Encoder dropdown: VAE first, then text encoders, each ordered by folder"
     options = options_section(("module_folders", "Module Folders", "ui"), {
-        KEY_ENABLED: OptionInfo(
-            True, "Group the VAE / Text Encoder dropdown: VAE first, then text encoders, each ordered by folder",
-        ).info("takes effect with the dropdown's refresh button, or on the next page load"),
+        KEY_ENABLED: OptionInfo(True, label).info("takes effect with the dropdown's refresh button, or on the next page load"),
     })
     for key, info in options.items():
         shared.opts.add_option(key, info)
@@ -36,9 +41,17 @@ def on_ui_settings():
 
 try:
     from modules_forge import main_entry
-except ImportError as exc:
-    print(f"[Module Folders] this is not Forge Neo ({exc}); nothing changed")
+except ImportError:
+    from lib_module_folders import reforge
+
+    if reforge.available():
+        reforge.install(_enabled)
+        HOST = "reForge"
+    else:
+        print("[Module Folders] this is neither Forge Neo nor reForge; nothing changed")
 else:
     patch.install(main_entry, shared, paths, _enabled)
+    HOST = "Forge Neo"
 
-script_callbacks.on_ui_settings(on_ui_settings, name="module_folders")
+if HOST is not None:  # no setting that does nothing
+    script_callbacks.on_ui_settings(on_ui_settings, name="module_folders")
